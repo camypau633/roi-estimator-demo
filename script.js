@@ -61,7 +61,7 @@
   const money = (value, compact = false) => new Intl.NumberFormat("en-US", {
     style: "currency", currency: "USD", maximumFractionDigits: 0, notation: compact ? "compact" : "standard"
   }).format(Number.isFinite(value) ? value : 0);
-  const percent = value => new Intl.NumberFormat(state.lang === "ru" ? "ru-RU" : "en-US", { maximumFractionDigits: 0 }).format(value) + "%";
+  const percent = value => new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(value) + "%";
   const t = key => I18N[state.lang][key] || I18N.en[key] || key;
 
   function calculate() {
@@ -199,7 +199,7 @@
       const base = result.baselineRevenue * (i + 1);
       const projected = result.projectedRevenue * (i + 1);
       const baseY = y(base), projY = y(projected);
-      ctx.fillStyle = "#cbd5e1";
+      ctx.fillStyle = "#94a3b8";
       ctx.fillRect(xCenter - barW - 2, baseY, barW, Math.max(1, pad.top + chartH - baseY));
       ctx.fillStyle = "#2563eb";
       ctx.fillRect(xCenter + 2, projY, barW, Math.max(1, pad.top + chartH - projY));
