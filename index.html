@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8fafc">
+  <meta name="description" content="Model agency retainers, paid media investment and projected marketing returns with the Northstar Growth ROI estimator.">
+  <title>Northstar Growth — ROI & Retainer Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Northstar Growth home">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span><strong>Northstar Growth</strong><small>ROI &amp; Retainer Calculator</small></span>
+      </a>
+      <div class="header-actions">
+        <span class="live-badge"><span></span><span data-i18n="liveModel">Live Financial Model</span></span>
+        <div class="language-switch" role="group" aria-label="Language">
+          <button type="button" class="language-button is-active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="language-button" data-lang="ru" aria-pressed="false">RU</button>
+        </div>
+        <button class="button button-secondary header-button" id="copy-link" type="button"><span class="button-icon" aria-hidden="true">↗</span><span data-i18n="copyLink">Copy Shareable Link</span></button>
+        <button class="button button-primary header-button" id="download-png" type="button"><span class="button-icon" aria-hidden="true">↓</span><span data-i18n="downloadPng">Download PNG Summary</span></button>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div>
+          <p class="eyebrow" data-i18n="workspaceLabel">PLANNING WORKSPACE / 2026</p>
+          <h1 data-i18n="pageTitle">Marketing investment, modelled clearly.</h1>
+          <p class="intro-copy" data-i18n="pageSubtitle">Build an agency estimate around your media budget, conversion baseline and customer value.</p>
+        </div>
+        <div class="assumption-note"><span class="info-mark">i</span><span data-i18n="assumption">Illustrative model: assumes a $5 average cost per click and one conversion per acquired customer. Actual results vary.</span></div>
+      </section>
+
+      <div class="workspace-grid">
+        <section class="panel inputs-panel" aria-labelledby="inputs-heading">
+          <div class="panel-heading">
+            <div><p class="section-kicker" data-i18n="stepOne">01 / INPUTS</p><h2 id="inputs-heading" data-i18n="configurePlan">Configure your plan</h2></div>
+            <span class="step-count">01—03</span>
+          </div>
+
+          <fieldset class="field-group tier-field">
+            <legend class="field-label" data-i18n="serviceTier">Service tier</legend>
+            <div class="tier-options">
+              <label class="tier-card">
+                <input type="radio" name="tier" value="starter">
+                <span class="tier-radio" aria-hidden="true"></span>
+                <span class="tier-content"><strong data-i18n="starterName">Growth Starter</strong><span data-i18n="starterDesc">Paid Search &amp; Landing Page Optimization</span><b>$2,500 <small>/mo</small></b></span>
+              </label>
+              <label class="tier-card is-selected">
+                <input type="radio" name="tier" value="scale" checked>
+                <span class="tier-radio" aria-hidden="true"></span>
+                <span class="tier-content"><strong data-i18n="scaleName">Scale Performance</strong><span data-i18n="scaleDesc">Multi-Channel Ads + CRO + Analytics</span><b>$4,800 <small>/mo</small></b></span>
+                <span class="recommended-tag" data-i18n="popular">POPULAR</span>
+              </label>
+              <label class="tier-card">
+                <input type="radio" name="tier" value="enterprise">
+                <span class="tier-radio" aria-hidden="true"></span>
+                <span class="tier-content"><strong data-i18n="enterpriseName">Full-Funnel Enterprise</strong><span data-i18n="enterpriseDesc">Dedicated Growth Team + Custom Attribution</span><b>$8,500 <small>/mo</small></b></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="field-group slider-group">
+            <div class="field-topline"><label for="ad-spend" class="field-label" data-i18n="adSpend">Monthly ad spend</label><output class="value-output" id="spend-value" for="ad-spend">$25,000</output></div>
+            <input id="ad-spend" type="range" min="5000" max="100000" step="1000" value="25000">
+            <div class="range-ends"><span>$5,000</span><span>$100,000</span></div>
+          </div>
+
+          <div class="field-group slider-group">
+            <div class="field-topline"><label for="conversion-rate" class="field-label" data-i18n="conversionRate">Current conversion rate</label><output class="value-output" id="conversion-value" for="conversion-rate">2.4%</output></div>
+            <input id="conversion-rate" type="range" min="0.5" max="8" step="0.1" value="2.4">
+            <div class="range-ends"><span>0.5%</span><span>8.0%</span></div>
+          </div>
+
+          <div class="field-group slider-group">
+            <div class="field-topline"><label for="customer-ltv" class="field-label" data-i18n="customerLtv">Average customer LTV</label><output class="value-output" id="ltv-value" for="customer-ltv">$1,200</output></div>
+            <input id="customer-ltv" type="range" min="200" max="5000" step="50" value="1200">
+            <div class="range-ends"><span>$200</span><span>$5,000</span></div>
+            <p class="field-hint" data-i18n="ltvHint">Lifetime value of one acquired customer</p>
+          </div>
+
+          <fieldset class="field-group addons-field">
+            <legend class="field-label" data-i18n="addOns">Add-on modules</legend>
+            <label class="addon-row">
+              <input type="checkbox" name="tracking" value="tracking">
+              <span class="custom-check" aria-hidden="true"></span>
+              <span class="addon-copy"><strong data-i18n="trackingName">Custom Conversion Tracking &amp; Server-Side GTM</strong><small data-i18n="oneTime">One-time implementation</small></span>
+              <b>+$600</b>
+            </label>
+            <label class="addon-row">
+              <input type="checkbox" name="testing" value="testing">
+              <span class="custom-check" aria-hidden="true"></span>
+              <span class="addon-copy"><strong data-i18n="testingName">A/B Testing &amp; Funnel Audit</strong><small data-i18n="monthly">Monthly</small></span>
+              <b>+$900<span data-i18n="perMonth">/mo</span></b>
+            </label>
+            <label class="addon-row">
+              <input type="checkbox" name="crm" value="crm">
+              <span class="custom-check" aria-hidden="true"></span>
+              <span class="addon-copy"><strong data-i18n="crmName">CRM &amp; Automated Lead Routing</strong><small data-i18n="monthly">Monthly</small></span>
+              <b>+$750<span data-i18n="perMonth">/mo</span></b>
+            </label>
+          </fieldset>
+        </section>
+
+        <section class="results-column" aria-label="Financial results">
+          <div class="panel results-panel">
+            <div class="panel-heading results-heading">
+              <div><p class="section-kicker" data-i18n="stepTwo">02 / FORECAST</p><h2 data-i18n="financialOutlook">Financial outlook</h2></div>
+              <span class="live-status"><span></span><span data-i18n="live">LIVE</span></span>
+            </div>
+            <div class="kpi-grid">
+              <article class="kpi-card">
+                <span class="kpi-label" data-i18n="projectedRevenue">Projected monthly revenue</span>
+                <strong class="kpi-value" id="projected-revenue">$144,000</strong>
+                <span class="kpi-detail" id="revenue-lift">+38% <span data-i18n="vsBaseline">vs. baseline</span></span>
+              </article>
+              <article class="kpi-card">
+                <span class="kpi-label" data-i18n="netRoi">Estimated net ROI</span>
+                <strong class="kpi-value" id="net-roi">373%</strong>
+                <span class="kpi-detail" id="roi-multiple">4.7x <span data-i18n="returnMultiple">return multiple</span></span>
+              </article>
+              <article class="kpi-card">
+                <span class="kpi-label" data-i18n="monthlyInvestment">Total monthly investment</span>
+                <strong class="kpi-value" id="monthly-investment">$29,750</strong>
+                <span class="kpi-detail" data-i18n="mediaAndFees">Media + recurring fees</span>
+              </article>
+            </div>
+            <div class="chart-section">
+              <div class="chart-heading"><div><h3 data-i18n="sixMonthProjection">6-month cumulative projection</h3><p data-i18n="revenueComparison">Revenue comparison, cumulative</p></div><div class="chart-legend"><span><i class="legend-dot baseline"></i><span data-i18n="baseline">Current baseline</span></span><span><i class="legend-dot projected"></i><span data-i18n="withNorthstar">With Northstar</span></span></div></div>
+              <div class="chart-wrap"><canvas id="projection-chart" role="img" aria-label="Six month cumulative revenue comparison chart"></canvas></div>
+            </div>
+            <div class="projection-footnote"><span data-i18n="modelNote">Projection holds monthly spend and conversion assumptions constant. Figures are estimates, not a performance guarantee.</span></div>
+          </div>
+
+          <section class="panel breakdown-panel">
+            <div class="panel-heading breakdown-heading"><div><p class="section-kicker" data-i18n="stepThree">03 / ESTIMATE</p><h2 data-i18n="costBreakdown">Cost breakdown</h2></div><span class="currency-label">USD</span></div>
+            <div class="table-scroll"><table class="cost-table"><thead><tr><th data-i18n="lineItem">LINE ITEM</th><th data-i18n="billing">BILLING</th><th class="amount-cell" data-i18n="subtotal">SUBTOTAL</th></tr></thead><tbody id="cost-rows"></tbody></table></div>
+            <div class="cost-totals"><div><span data-i18n="monthlyTotal">Monthly total</span><strong id="monthly-total">$29,750</strong></div><div><span data-i18n="oneTimeTotal">One-time total</span><strong id="one-time-total">$0</strong></div></div>
+            <button type="button" class="button button-primary lock-button" id="lock-quote"><span data-i18n="lockQuote">Lock In This Quote</span><span aria-hidden="true">→</span></button>
+            <p class="privacy-note"><span aria-hidden="true">▣</span><span data-i18n="privacyNote">Your estimate stays in this browser. No payment or booking is made.</span></p>
+          </section>
+        </section>
+      </div>
+      <footer class="footer"><span>© 2026 Northstar Growth</span><span data-i18n="footerNote">Planning estimates only · All figures in USD</span></footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal-backdrop" id="quote-modal" aria-hidden="true">
+    <section class="quote-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" type="button" aria-label="Close dialog">×</button>
+      <div id="modal-form-view">
+        <p class="section-kicker" data-i18n="quoteRequest">QUOTE REQUEST</p>
+        <h2 id="modal-title" data-i18n="lockYourEstimate">Lock in your estimate</h2>
+        <p class="modal-description" data-i18n="modalDescription">Share your business details to prepare the next step. This demo stores nothing and does not send your information.</p>
+        <form id="lead-form">
+          <label class="form-field"><span data-i18n="workEmail">Work email</span><input type="email" name="email" autocomplete="email" placeholder="you@company.com" required></label>
+          <label class="form-field"><span data-i18n="companyWebsite">Company website</span><input type="url" name="website" autocomplete="url" placeholder="https://company.com" required></label>
+          <div class="modal-quote-summary"><span data-i18n="estimatedMonthly">Estimated monthly investment</span><strong id="modal-total">$29,750</strong></div>
+          <button class="button button-primary modal-submit" type="submit"><span data-i18n="submitQuote">Confirm estimate</span><span aria-hidden="true">→</span></button>
+        </form>
+      </div>
+      <div class="success-view" id="modal-success" hidden>
+        <div class="success-mark" aria-hidden="true">✓</div>
+        <p class="section-kicker" data-i18n="estimateReady">ESTIMATE READY</p>
+        <h2 data-i18n="thanksTitle">Your estimate is prepared.</h2>
+        <p data-i18n="thanksCopy">This is a local demo confirmation. Your details have not been transmitted or stored.</p>
+        <button class="button button-primary modal-submit" id="success-close" type="button" data-i18n="backToCalculator">Back to calculator</button>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
