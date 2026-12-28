@@ -58,7 +58,7 @@
   let toastTimer;
   let lastFocusedElement = null;
 
-  const money = (value, compact = false) => new Intl.NumberFormat(state.lang === "ru" ? "ru-RU" : "en-US", {
+  const money = (value, compact = false) => new Intl.NumberFormat("en-US", {
     style: "currency", currency: "USD", maximumFractionDigits: 0, notation: compact ? "compact" : "standard"
   }).format(Number.isFinite(value) ? value : 0);
   const percent = value => new Intl.NumberFormat(state.lang === "ru" ? "ru-RU" : "en-US", { maximumFractionDigits: 0 }).format(value) + "%";
